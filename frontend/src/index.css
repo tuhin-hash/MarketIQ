@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #f4f7fc;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #f8fafc;
+    --bg-sidebar: #ffffff;
+    --border-subtle: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --grid-line: rgba(100, 116, 139, 0.16);
+    --chart-axis: #64748b;
+  }
+
+  .dark {
+    --bg-canvas: #060b18;
+    --bg-surface: #0e172b;
+    --bg-surface-elevated: #131e36;
+    --bg-sidebar: #070d1d;
+    --border-subtle: rgba(148, 163, 184, 0.13);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --grid-line: rgba(148, 163, 184, 0.12);
+    --chart-axis: #94a3b8;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.surface-elevated {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.app-canvas-bg {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 85% -5%, rgba(59, 130, 246, 0.11), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 15% -10%, rgba(124, 58, 237, 0.08), transparent 65%);
+}
+
+html:not(.dark) .app-canvas-bg {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 85% -5%, rgba(37, 99, 235, 0.06), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 15% -10%, rgba(124, 58, 237, 0.05), transparent 65%);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Native form inputs inside dark theme */
+.dark select,
+.dark input[type='date'] {
+  color-scheme: dark;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.08) 25%,
+    rgba(148, 163, 184, 0.18) 50%,
+    rgba(148, 163, 184, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite ease-in-out;
+}
